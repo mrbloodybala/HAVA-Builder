@@ -1,0 +1,639 @@
+@import url("https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&family=Space+Grotesk:wght@400;500;700&display=swap");
+
+:root {
+  --ink: #06060a;
+  --ink-2: #0d0d16;
+  --white: #ffffff;
+  --cyan: #22e1ff;
+  --magenta: #ff3bd4;
+  --violet: #7b5cff;
+  --grad: linear-gradient(90deg, var(--cyan), var(--violet), var(--magenta));
+  --border: rgba(255, 255, 255, 0.12);
+  --text-muted: #8b949e;
+  --card-bg: #141722;
+  --success: #39ff14;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--ink);
+  color: var(--white);
+  font-family: "Space Grotesk", sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+body.page-loaded {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+h1, h2, h3, h4, h5, .brand, .order-code, .status-badge, .rig-price-tag, .past-price {
+  font-family: "Chakra Petch", sans-serif;
+}
+
+.wrap {
+  width: min(1200px, 92vw);
+  margin-inline: auto;
+}
+
+/* ================= Header ================= */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(6, 6, 10, 0.85);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+  padding: 14px 0;
+}
+
+.header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.brand-logo {
+  filter: drop-shadow(0 0 8px rgba(34, 225, 255, 0.45));
+}
+
+.brand small {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 3px;
+  opacity: 0.6;
+}
+
+.back-home-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--cyan);
+  background: rgba(34, 225, 255, 0.08);
+  border: 1px solid rgba(34, 225, 255, 0.25);
+  text-decoration: none;
+  transition: all 0.25s ease;
+}
+
+.back-home-btn:hover {
+  background: var(--cyan);
+  color: #06060a;
+  transform: translateX(-3px);
+}
+
+/* ================= Layout & Headings ================= */
+.orders-main-layout {
+  flex: 1;
+  padding: 50px 0 80px;
+}
+
+.orders-title-block {
+  margin-bottom: 35px;
+}
+
+.eyebrow {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 11px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--cyan);
+  margin-bottom: 12px;
+}
+
+.orders-title-block h1 {
+  font-size: clamp(2rem, 4.5vw, 3.2rem);
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.gradient {
+  background: var(--grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.orders-title-block p {
+  color: var(--text-muted);
+  font-size: 1rem;
+}
+
+/* ================= Active Order Card ================= */
+.active-order-panel {
+  background: var(--ink-2);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 30px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+  margin-bottom: 48px;
+  position: relative;
+  overflow: hidden;
+}
+
+.active-order-panel::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: var(--grad);
+}
+
+.order-meta-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--border);
+}
+
+.meta-label {
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  color: var(--text-muted);
+  font-family: monospace;
+}
+
+.order-code {
+  font-size: 1.4rem;
+  color: var(--cyan);
+  margin-top: 4px;
+}
+
+.meta-val {
+  font-size: 14px;
+  color: #fff;
+  margin-top: 4px;
+}
+
+.highlight-val {
+  color: var(--success);
+  font-weight: 700;
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(34, 225, 255, 0.12);
+  color: var(--cyan);
+  border: 1px solid rgba(34, 225, 255, 0.35);
+  font-size: 13px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--cyan);
+  box-shadow: 0 0 10px var(--cyan);
+  animation: pulseDot 1.4s ease-in-out infinite alternate;
+}
+
+@keyframes pulseDot {
+  0% { transform: scale(0.8); opacity: 0.4; }
+  100% { transform: scale(1.3); opacity: 1; }
+}
+
+/* ================= Progress Stepper ================= */
+.stepper-wrapper {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin: 48px 0 40px;
+}
+
+.stepper-line-track {
+  position: absolute;
+  top: 22px;
+  left: 30px;
+  right: 30px;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.08);
+  z-index: 1;
+}
+
+.stepper-line-fill {
+  height: 100%;
+  background: var(--grad);
+  border-radius: 2px;
+  transition: width 1s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 0 12px rgba(34, 225, 255, 0.6);
+}
+
+.step-point {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  width: 140px;
+}
+
+.step-circle {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #181d27;
+  border: 2px solid var(--border);
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  color: var(--text-muted);
+  transition: all 0.3s ease;
+}
+
+.step-point.completed .step-circle {
+  background: var(--cyan);
+  border-color: var(--cyan);
+  color: #06060a;
+  box-shadow: 0 0 16px rgba(34, 225, 255, 0.5);
+}
+
+.step-point.active .step-circle {
+  background: var(--magenta);
+  border-color: var(--magenta);
+  color: #fff;
+  box-shadow: 0 0 20px rgba(255, 59, 212, 0.7);
+  animation: pulseActive 2s infinite;
+}
+
+@keyframes pulseActive {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+.step-label {
+  font-size: 13px;
+  font-weight: 600;
+  margin-top: 12px;
+  color: #fff;
+}
+
+.step-time {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 4px;
+  font-family: monospace;
+}
+
+/* ================= Spec & Shipping Grid ================= */
+.order-details-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 24px;
+  border-top: 1px solid var(--border);
+  padding-top: 24px;
+}
+
+.rig-card {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  padding: 18px;
+  border-radius: 14px;
+}
+
+.rig-thumb {
+  width: 90px;
+  height: 90px;
+  background: #000;
+  border-radius: 10px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.rig-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.rig-info h4 {
+  font-size: 1.1rem;
+  margin-bottom: 6px;
+}
+
+.rig-specs {
+  font-size: 12px;
+  color: var(--text-muted);
+  line-height: 1.5;
+  margin-bottom: 10px;
+}
+
+.rig-price-tag {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--cyan);
+}
+
+.shipping-summary-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  padding: 18px 22px;
+  border-radius: 14px;
+}
+
+.shipping-summary-card h5 {
+  font-size: 13px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--cyan);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.addr-name {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.addr-text {
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.5;
+  margin-bottom: 14px;
+}
+
+.tracking-courier-box {
+  display: flex;
+  justify-content: space-between;
+  background: rgba(0, 0, 0, 0.3);
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.tracking-code {
+  font-family: monospace;
+  color: var(--magenta);
+  letter-spacing: 1px;
+}
+
+/* ================= Past Builds History ================= */
+.past-orders-section {
+  margin-top: 40px;
+}
+
+.section-heading {
+  font-size: 1.3rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+}
+
+.past-orders-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.past-order-row {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background: var(--ink-2);
+  border: 1px solid var(--border);
+  padding: 16px 20px;
+  border-radius: 14px;
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.past-order-row:hover {
+  transform: translateY(-2px);
+  border-color: var(--cyan);
+}
+
+.past-thumb {
+  width: 54px;
+  height: 54px;
+  background: #000;
+  border-radius: 8px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.past-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.past-meta {
+  flex: 1;
+}
+
+.past-meta h5 {
+  font-size: 1rem;
+  margin-bottom: 4px;
+}
+
+.past-meta small {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.past-price {
+  font-size: 1.1rem;
+  color: var(--cyan);
+  font-weight: 700;
+}
+
+.past-badge {
+  padding: 5px 12px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.status-delivered {
+  background: rgba(57, 255, 20, 0.12);
+  color: var(--success);
+  border: 1px solid rgba(57, 255, 20, 0.3);
+}
+
+.btn-invoice {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: #fff;
+  padding: 7px 14px;
+  border-radius: 8px;
+  font-size: 12px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s;
+}
+
+.btn-invoice:hover {
+  border-color: var(--magenta);
+  color: var(--magenta);
+}
+
+/* ================= Footer ================= */
+.site-footer {
+  border-top: 1px solid var(--border);
+  background: #030307;
+  padding: 24px 0;
+  margin-top: auto;
+}
+
+.foot-bottom {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+@media (max-width: 860px) {
+  .order-details-grid {
+    grid-template-columns: 1fr;
+  }
+  .stepper-wrapper {
+    overflow-x: auto;
+    padding-bottom: 10px;
+  }
+  .stepper-line-track {
+    min-width: 450px;
+  }
+  .step-point {
+    min-width: 120px;
+  }
+}
+
+.rig-price-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.rig-action-btns,
+.past-row-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+a.btn-invoice {
+  text-decoration: none;
+}
+
+.btn-invoice-accent {
+  border-color: rgba(34, 225, 255, 0.45);
+  color: var(--cyan);
+}
+
+.btn-invoice-accent:hover {
+  background: var(--cyan);
+  border-color: var(--cyan);
+  color: #06060a;
+}
+
+.status-cod {
+  background: rgba(255, 176, 59, 0.14);
+  color: #ffb03b;
+  border: 1px solid rgba(255, 176, 59, 0.35);
+}
+
+.empty-orders-card {
+  background: var(--ink-2);
+  border: 1px dashed rgba(255, 255, 255, 0.18);
+  border-radius: 20px;
+  padding: 56px 24px;
+  text-align: center;
+  max-width: 640px;
+  margin: 20px auto;
+}
+
+.empty-orders-icon {
+  font-size: 2.8rem;
+  color: var(--cyan);
+  margin-bottom: 14px;
+  opacity: 0.8;
+}
+
+.empty-orders-card h3 {
+  font-size: 1.5rem;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+}
+
+.empty-orders-card p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-bottom: 24px;
+}
+
+.btn-start-build {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 26px;
+  border-radius: 999px;
+  background: var(--grad);
+  color: #06060a;
+  font-family: "Chakra Petch", sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-start-build:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 18px rgba(34, 225, 255, 0.5);
+}
